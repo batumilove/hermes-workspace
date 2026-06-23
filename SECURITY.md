@@ -59,6 +59,14 @@ We will acknowledge your report within 48 hours and aim to provide a fix within 
 - Config endpoints redact credentials in responses
 - Example configs use placeholder keys only
 
+**Dependency supply chain**
+
+- pnpm lockfile installs are enforced in CI with `pnpm install --frozen-lockfile`
+- `.npmrc` keeps lifecycle scripts disabled by default (`ignore-scripts=true`)
+- `.npmrc` applies a 7-day pnpm minimum release age (`minimum-release-age=10080`) to reduce fresh malicious-update risk
+- Socket dependency scanning and Socket Firewall install checks are defined in `.github/workflows/socket-security.yml`
+- Renovate dependency update policy is defined in `renovate.json`; see `docs/dependency-supply-chain.md`
+
 ## Security Audit Passes
 
 ### SEC-3 (2026-02-25)
