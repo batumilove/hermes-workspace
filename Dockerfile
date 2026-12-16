@@ -15,7 +15,9 @@ RUN corepack enable && apt-get update && apt-get install -y --no-install-recomme
 WORKDIR /app
 
 # Install deps (cache-friendly: copy only manifests first)
-COPY package.json pnpm-lock.yaml* ./
+# pnpm 11 ignores package.json overrides used by this lockfile. Match CI.
+RUN corepack install --global pnpm@10.34.10
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 RUN pnpm install --frozen-lockfile
 
 # Copy sources and build
